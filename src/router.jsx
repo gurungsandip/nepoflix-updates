@@ -22,6 +22,7 @@ import Login from './pages/auth/Login.jsx';
 import Signup from './pages/auth/Signup.jsx';
 import ContinueWatching from './pages/browse/ContinueWatching.jsx';
 import Extensions from './pages/Extensions.jsx';
+import ProviderBrowser from './pages/ProviderBrowser.jsx';
 
 export default function App() {
   return (
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="/anime/:id" element={<AnimeDetails />} />
         <Route path="/watchlist" element={<Watchlist />} />
         <Route path="/extensions" element={<Extensions />} />
+        <Route path="/providers" element={<ProviderBrowser />} />
         <Route path="/search" element={<Search />} />
         <Route path="/ios" element={<Ios />} />
         <Route path="/e/fox/:tmdbid" element={<Xprime />} />
