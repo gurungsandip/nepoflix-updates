@@ -27,8 +27,8 @@ export function getSource(source, type, id, season=0, episode=0) {
     
     case 'Videasy':
       return type === 'movie'
-        ? `https://player.videasy.net/movie/${id}?color=2392EE`
-        : `https://player.videasy.net/tv/${id}/${season}/${episode}?color=2392EE&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=false`;
+        ? `https://videasy.xyz/embed/movie/${id}?color=2392EE`
+        : `https://videasy.xyz/embed/tv/${id}/${season}/${episode}?color=2392EE&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=false`;
     
     default: throw new Error('Invalid source');
   }
