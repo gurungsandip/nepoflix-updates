@@ -59,7 +59,7 @@ const BOOTSTRAP = `
       for (const [name, source] of Object.entries(message.modules)) {
         const isCommonJs = /\b(?:module\.exports|exports\s*\.)/.test(source) && !/^\s*(?:export\s|import\s)/m.test(source);
         const moduleSource = isCommonJs
-          ? `const module = { exports: {} }; const exports = module.exports; (function (module, exports) { ${source}\n})(module, exports); export default module.exports;`
+          ? 'const module = { exports: {} }; const exports = module.exports; (function (module, exports) { ' + source + '\n})(module, exports); export default module.exports;'
           : source;
         const blobUrl = URL.createObjectURL(new Blob([moduleSource], { type: 'text/javascript' }));
         urls.push(blobUrl);
