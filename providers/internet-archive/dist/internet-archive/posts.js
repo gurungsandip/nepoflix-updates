@@ -8,16 +8,24 @@ function escapePhrase(value) {
 async function searchItems(query, page, providerContext) {
   const url = new URL(API);
   url.searchParams.set('q', query);
-  url.searchParams.set('rows', '24');
+  url.searchParams.set('rows', '12');
   url.searchParams.set('page', String(Math.max(1, Number(page) || 1)));
   url.searchParams.set('output', 'json');
   url.searchParams.append('sort[]', 'downloads desc');
-  for (const field of ['identifier', 'title', 'year', 'licenseurl', 'description', 'creator']) {
+  for (const field of ['identifier', 'title', 'year', 'licenseurl', 'creator']) {
     url.searchParams.append('fl[]', field);
   }
 
   const response = await providerContext.axios.get(url.href);
-  const docs = response?.data?.response?.docs;
+  let payload = response?.data;
+  if (typeof payload === 'string') {
+    try {
+      payload = JSON.parse(payload);
+    } catch {
+      throw new Error('Internet Archive returned an unreadable search response.');
+    }
+  }
+  const docs = payload?.response?.docs;
   if (!Array.isArray(docs)) throw new Error('Internet Archive returned an unexpected search response.');
 
   return docs
@@ -30,7 +38,6 @@ async function searchItems(query, page, providerContext) {
       type: 'movie',
       year: item.year ? String(item.year) : '',
       creator: item.creator || '',
-      synopsis: item.description || '',
       licenseUrl: item.licenseurl,
       sourceUrl: `https://archive.org/details/${encodeURIComponent(item.identifier)}`,
     }));
