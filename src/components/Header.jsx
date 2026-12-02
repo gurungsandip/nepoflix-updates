@@ -8,6 +8,7 @@ import {
   Film,
   Cat,
   Puzzle,
+  Layers,
   MoreHorizontal,
   FilterIcon,
   LogIn,
@@ -27,6 +28,7 @@ const navItems = [
   { to: '/filter', label: 'Filter', icon: FilterIcon, type: 'nav' },
   { to: '/anime', label: 'Anime', icon: Cat, type: 'nav' },
   { to: '/extensions', label: 'Extensions', icon: Puzzle, type: 'nav' },
+  { to: '/providers', label: 'Providers', icon: Layers, type: 'nav' },
 ];
 
 const headerIcons = [
