@@ -2,7 +2,7 @@
   {
     "display_name": "Internet Archive — Public Domain",
     "value": "internet-archive",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "icon": "https://archive.org/images/glogo.png",
     "type": "global",
     "disabled": false,
